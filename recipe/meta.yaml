@@ -18,7 +18,7 @@ requirements:
   host:
     - python {{ python_min }}
     - pip
-    - setuptools
+    - setuptools >=77.0.0
   run:
     - python >={{ python_min }}
     - geopandas >=1.0
@@ -36,6 +36,7 @@ requirements:
 
 test:
   source_files:
+    - pyproject.toml
     - tests
     - docs/validation/catalog_page.py
     - docs/validation/systems_page.py
@@ -44,10 +45,15 @@ test:
   requires:
     - python {{ python_min }}
     - pip
+    - pytest >=8.0
     - rasterio
+    - xarray
+    - scipy
+    - netcdf4
+    - h5py
   commands:
     - pip check
-    - python -m unittest
+    - pytest tests -ra
 
 about:
   home: https://github.com/code-lab-org/tatc
