@@ -1,5 +1,5 @@
 {% set name = "tatc" %}
-{% set version = "3.8.0" %}
+{% set version = "3.9.0" %}
 
 package:
   name: {{ name|lower }}
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://github.com/code-lab-org/{{ name }}/archive/refs/tags/v{{ version }}.tar.gz
-  sha256: 4f0dea70841afa472b96d23ae300b1fcb907e3e704bf6860e0d5e4fcc540f06b
+  sha256: 8d5eaa2bd2faab3c139b58af80b204b6a861baf1ef938a5609ec272eb07d0bf0
 
 build:
   script: {{ PYTHON }} -m pip install . -vv
@@ -18,7 +18,7 @@ requirements:
   host:
     - python {{ python_min }}
     - pip
-    - setuptools
+    - setuptools >=77.0.0
   run:
     - python >={{ python_min }}
     - geopandas >=1.0
@@ -36,6 +36,7 @@ requirements:
 
 test:
   source_files:
+    - pyproject.toml
     - tests
     - docs/validation/catalog_page.py
     - docs/validation/systems_page.py
@@ -44,10 +45,15 @@ test:
   requires:
     - python {{ python_min }}
     - pip
+    - pytest >=8.0
     - rasterio
+    - xarray
+    - scipy
+    - netcdf4
+    - h5py
   commands:
     - pip check
-    - python -m unittest
+    - pytest tests -ra
 
 about:
   home: https://github.com/code-lab-org/tatc
