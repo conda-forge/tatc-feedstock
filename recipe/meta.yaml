@@ -1,5 +1,5 @@
 {% set name = "tatc" %}
-{% set version = "3.9.1" %}
+{% set version = "3.9.2" %}
 
 package:
   name: {{ name|lower }}
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://github.com/code-lab-org/{{ name }}/archive/refs/tags/v{{ version }}.tar.gz
-  sha256: c531581728091cc4cd7eb16a023e2412a60d28dbdf4a6fc9c104dcf78ca9d646
+  sha256: 87d9b6747aa9998e17eafc0f61d5cf7a5a646f52c0a639f6a8b3833148fffa71
 
 build:
   script: {{ PYTHON }} -m pip install . -vv
