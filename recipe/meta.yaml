@@ -28,6 +28,7 @@ requirements:
     - pydantic >=2.6
     - pyproj
     - pyyaml
+    - scipy >=1.10
     - shapely >=2.0.1
     - skyfield >=1.49
     - sgp4
@@ -48,7 +49,6 @@ test:
     - pytest >=8.0
     - rasterio
     - xarray
-    - scipy
     - netcdf4
     - h5py
   commands:
