@@ -1,5 +1,5 @@
 {% set name = "tatc" %}
-{% set version = "3.9.2" %}
+{% set version = "3.10.0" %}
 
 package:
   name: {{ name|lower }}
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://github.com/code-lab-org/{{ name }}/archive/refs/tags/v{{ version }}.tar.gz
-  sha256: 87d9b6747aa9998e17eafc0f61d5cf7a5a646f52c0a639f6a8b3833148fffa71
+  sha256: 958b457e9cbe9d7ff314610dada782c661d8415c6508f8997c2586695a4c88d9
 
 build:
   script: {{ PYTHON }} -m pip install . -vv
@@ -28,6 +28,7 @@ requirements:
     - pydantic >=2.6
     - pyproj
     - pyyaml
+    - scipy >=1.10
     - shapely >=2.0.1
     - skyfield >=1.49
     - sgp4
@@ -48,7 +49,6 @@ test:
     - pytest >=8.0
     - rasterio
     - xarray
-    - scipy
     - netcdf4
     - h5py
   commands:
