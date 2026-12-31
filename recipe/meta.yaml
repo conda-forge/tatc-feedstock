@@ -32,7 +32,6 @@ requirements:
     - shapely >=2.0.1
     - skyfield >=1.49
     - sgp4
-    - spiceypy
     - typing-extensions
 
 test:
@@ -51,9 +50,10 @@ test:
     - xarray
     - netcdf4
     - h5py
+    - spiceypy
   commands:
     - pip check
-    - pytest tests -ra --ignore=tests/test_documentation.py
+    - pytest tests -ra
 
 about:
   home: https://github.com/code-lab-org/tatc
@@ -65,7 +65,7 @@ about:
   license: BSD-3-Clause
   license_family: BSD
   license_file: LICENSE
-  doc_url: https://tatc.readthedocs.io/
+  doc_url: https://code-lab-org.github.io/tatc/
   dev_url: https://github.com/code-lab-org/tatc
 
 extra:
